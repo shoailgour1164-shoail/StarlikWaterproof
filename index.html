@@ -1,1492 +1,767 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Starlik Waterproof - Premium Portfolio Mockup</title>
-    <style>
-        /* --- SYSTEM DESIGN & VARIABLES --- */
-        :root {
-            --primary: #f1b168; 
-            --dark: #1a1d20; 
-            --footer-bg: #111315; 
-            --light: #fdfbf7; 
-            --gray: #6c757d;
-            --text-muted: #a0a5b0; 
-            --border: #dee2e6;
-            --border-dark: #2a2e35;
-            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-            --whatsapp-green: #25D366;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 4px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .btn:hover {
-            background: #004085;
-            box-shadow: 0 6px 20px rgba(0, 86, 179, 0.25);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            display: inline-block;
-            background: transparent;
-            color: var(--dark);
-            padding: 14px 32px;
-            border: 2px solid var(--dark);
-            border-radius: 4px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .btn-secondary:hover {
-            background: var(--dark);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        section {
-            padding: 90px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 40px;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background: var(--primary);
-            margin: 10px auto 0;
-        }
-
-        /* --- LOGO STYLING --- */
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            z-index: 1002;
-        }
-
-        .logo-svg {
-            width: 38px;
-            height: 38px;
-        }
-
-        .logo-text {
-            font-size: 1.35rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            color: var(--dark);
-            text-transform: uppercase;
-        }
-
-        .logo-text span {
-            color: var(--primary);
-            font-weight: 400;
-        }
-
-        /* --- NAVBAR --- */
-        header {
-            background: white;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        nav {
-            display: grid;
-            grid-template-columns: auto 1fr auto; 
-            align-items: center;
-            height: 75px;
-            gap: 40px;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 35px;
-            justify-content: center; 
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark);
-            font-weight: 600;
-            font-size: 0.95rem;
-            letter-spacing: 0.5px;
-            transition: var(--transition);
-            position: relative;
-            padding: 5px 0;
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--primary);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: var(--transition);
-        }
-
-        .nav-links a.active::after, .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-cta {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .btn-nav {
-            padding: 8px 18px;
-            font-size: 0.9rem;
-            border: 2px solid var(--primary);
-            background: transparent;
-            color: var(--primary);
-            border-radius: 4px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .btn-nav:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.8rem;
-            color: var(--dark);
-            cursor: pointer;
-            z-index: 1005; 
-            padding: 5px;
-            width: 40px;
-            height: 40px;
-            text-align: center;
-            line-height: 30px;
-            transition: var(--transition);
-        }
-
-        /* --- STABLE RESPONSIVE HERO SLIDER ARCHITECTURE --- */
-        #hero {
-            position: relative;
-            background: white;
-            width: 100vw;               
-            overflow: hidden;           
-            min-height: calc(85vh - 75px);
-            display: flex;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-            padding: 0; 
-        }
-
-        .hero-slider-track {
-            display: flex;
-            width: 100%;                
-            height: 100%;
-            transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
-        }
-
-        .hero-slide {
-            width: 100vw;               
-            flex: 0 0 100vw;            
-            padding: 60px 0;
-            background: radial-gradient(circle at 80% 20%, rgba(0, 86, 179, 0.04) 0%, transparent 60%), white;
-            display: flex;
-            align-items: center;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 60px;
-            align-items: center;
-            width: 100%;
-        }
-
-        .hero-tagline {
-            display: inline-block;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--primary);
-            margin-bottom: 15px;
-            background: rgba(0, 86, 179, 0.06);
-            padding: 6px 14px;
-            border-radius: 20px;
-        }
-
-        .hero-content h1 {
-            font-size: 3.8rem;
-            line-height: 1.15;
-            margin-bottom: 25px;
-            letter-spacing: -1px;
-            color: #0f1113;
-        }
-
-        .hero-content p {
-            font-size: 1.25rem;
-            color: var(--gray);
-            margin-bottom: 35px;
-            max-width: 540px;
-            line-height: 1.7;
-        }
-
-        .hero-action-buttons {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .hero-graphic-wrapper {
-            position: relative;
-            width: 100%;
-            height: 440px;
-        }
-
-        .hero-main-bg-image {
-            width: 85%;
-            height: 100%;
-            margin-left: auto;
-            border-radius: 12px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
-            border: 1px solid rgba(0,0,0,0.05);
-            background: #e9ecef;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--gray);
-        }
-
-        .hero-floating-badge-1 {
-            position: absolute;
-            bottom: 40px;
-            left: 0;
-            background: white;
-            padding: 20px 25px;
-            border-radius: 8px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-left: 5px solid var(--primary);
-        }
-
-        .hero-floating-badge-1 .stat-number {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1;
-        }
-
-        .hero-floating-badge-1 .stat-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--dark);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            line-height: 1.3;
-        }
-
-        .hero-floating-badge-2 {
-            position: absolute;
-            top: 40px;
-            left: 30px;
-            background: var(--dark);
-            color: white;
-            padding: 12px 20px;
-            border-radius: 6px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .hero-floating-badge-2 span {
-            color: #28a745; 
-            font-size: 1.2rem;
-        }
-
-        .hero-slider-dots {
-            position: absolute;
-            bottom: 25px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 12px;
-            z-index: 20;
-        }
-
-        .hero-dot {
-            width: 32px;
-            height: 4px;
-            background: rgba(0, 0, 0, 0.15);
-            border-radius: 2px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .hero-dot.active {
-            background: var(--primary);
-            width: 48px;
-        }
-
-        /* --- ABOUT US SECTION --- */
-        #about {
-            background: white;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .about-image {
-            height: 350px;
-        }
-
-        .about-features {
-            margin-top: 25px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 500;
-        }
-
-        .feature-item::before {
-            content: "✓";
-            color: var(--primary);
-            font-weight: bold;
-        }
-
-        /* --- COMPLETED PROJECTS MODERN CAROUSEL --- */
-        .project-filter {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .filter-btn {
-            background: white;
-            border: 1px solid var(--border);
-            padding: 8px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--gray);
-            transition: var(--transition);
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--dark);
-            color: white;
-            border-color: var(--dark);
-        }
-
-        .slider-wrapper {
-            position: relative;
-            max-width: 1100px;
-            margin: 0 auto;
-            overflow: hidden;
-            padding: 15px 5px;
-        }
-
-        .slider-track {
-            display: flex;
-            gap: 30px;
-            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-            will-change: transform;
-        }
-
-        .slider-track .project-card {
-            flex: 0 0 calc(33.333% - 20px);
-            min-width: 300px;
-        }
-
-        .project-card {
-            background: transparent;
-            overflow: hidden;
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-img-holder {
-            position: relative;
-            height: 250px;
-            width: 100%;
-            border-radius: 16px; 
-            overflow: hidden;
-            background: #e2e8f0;
-        }
-
-        .project-img-holder img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        .project-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(26, 29, 32, 0.65); 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: all 0.4s ease;
-            cursor: pointer;
-        }
-
-        .project-overlay .eye-icon {
-            width: 50px;
-            height: 50px;
-            stroke: #ffffff;
-            stroke-width: 1.5;
-            fill: none;
-            transform: translateY(15px);
-            transition: var(--transition);
-        }
-
-        .project-overlay span {
-            color: #ffffff;
-            font-size: 0.95rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            margin-top: 10px;
-            text-transform: uppercase;
-            transform: translateY(15px);
-            transition: var(--transition);
-        }
-
-        .project-card:hover .project-overlay {
-            opacity: 1;
-        }
-
-        .project-card:hover .project-overlay .eye-icon,
-        .project-card:hover .project-overlay span {
-            transform: translateY(0);
-        }
-
-        .project-card:hover img {
-            transform: scale(1.08); 
-        }
-
-        .project-info {
-            padding: 20px 5px 10px 5px;
-        }
-
-        .project-info h3 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #0f1113;
-            margin-bottom: 8px;
-            letter-spacing: -0.3px;
-        }
-
-        .project-info p {
-            color: #555c66;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .slider-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: white;
-            border: 1px solid var(--border);
-            color: var(--dark);
-            font-size: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            z-index: 10;
-            transition: var(--transition);
-        }
-
-        .slider-nav-btn:hover:not(:disabled) {
-            background: var(--dark);
-            color: white;
-            border-color: var(--dark);
-        }
-
-        .slider-nav-btn:disabled {
-            opacity: 0.3;
-            cursor: not-allowed;
-        }
-
-        .slider-prev { left: -15px; }
-        .slider-next { right: -15px; }
-
-        .slider-dots {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 30px;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--border);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .dot.active {
-            background: var(--dark);
-            transform: scale(1.3);
-        }
-
-        /* --- CONTACT SECTION --- */
-        #contact {
-            background: white;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 50px;
-        }
-
-        .contact-info-box {
-            background: var(--light);
-            padding: 40px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-        }
-
-        .contact-method {
-            margin-bottom: 25px;
-        }
-
-        .contact-method h4 {
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            outline: none;
-            font-size: 1rem;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0,86,179,0.1);
-        }
-
-        /* --- FOOTER DESIGN --- */
-        footer {
-            background: var(--footer-bg);
-            color: white;
-            padding: 70px 0 25px 0;
-            font-size: 0.95rem;
-            border-top: 3px solid var(--primary);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-            gap: 40px;
-            margin-bottom: 5px;
-        }
-
-        .footer-col h3 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 25px;
-            color: white;
-            position: relative;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .footer-col h3::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -8px;
-            width: 35px;
-            height: 2px;
-            background: var(--primary);
-        }
-
-        .footer-col p {
-            color: var(--text-muted);
-            margin-bottom: 15px;
-            line-height: 1.7;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: var(--transition);
-            display: inline-block;
-        }
-
-        .footer-links a:hover {
-            color: white;
-            transform: translateX(5px); 
-        }
-
-        .footer-contact-item {
-            display: flex;
-            margin-bottom: 15px;
-            gap: 12px;
-            color: var(--text-muted);
-        }
-
-        .footer-socials {
-            display: flex;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .social-icon-placeholder {
-            width: 36px;
-            height: 36px;
-            background: var(--border-dark);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-weight: bold;
-            font-size: 0.85rem;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        .social-icon-placeholder:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        .footer-bottom {
-            margin-top: 50px;
-            padding-top: 25px;
-            border-top: 1px solid var(--border-dark);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .footer-bottom p {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        .footer-bottom-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .footer-bottom-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: var(--transition);
-        }
-
-        .footer-bottom-links a:hover {
-            color: white;
-        }
-
-        /* --- PREMIUM ANIMATED FLOATING WHATSAPP BUTTON --- */
-        .whatsapp-floating {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background-color: var(--whatsapp-green);
-            color: white;
-            border-radius: 50%;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-            z-index: 9999; /* Ensures it stays above all website components */
-            transition: all 0.3s ease;
-            animation: pulsePlay 2s infinite;
-        }
-
-        .whatsapp-floating:hover {
-            transform: scale(1.1) translateY(-5px);
-            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
-            background-color: #20ba5a;
-        }
-
-        .whatsapp-icon-svg {
-            width: 32px;
-            height: 32px;
-            fill: white;
-            shape-rendering: geometricPrecision;
-        }
-
-        /* Attention Grabber Pulse Animation */
-        @keyframes pulsePlay {
-            0% {
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
-            }
-            70% {
-                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-            }
-        }
-
-        /* --- RESPONSIVE MEDIA BREAKPOINTS SYSTEM --- */
-        @media (max-width: 992px) {
-            .hero-content h1 { font-size: 2.8rem; }
-            .slider-track .project-card { flex: 0 0 calc(50% - 15px); }
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 40px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                grid-template-columns: 1fr auto;
-                gap: 0;
-            }
-
-            .menu-toggle {
-                display: block; 
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%; 
-                width: 280px;
-                height: 100vh;
-                background: white;
-                box-shadow: -5px 0 25px rgba(0,0,0,0.15);
-                flex-direction: column;
-                justify-content: flex-start;
-                padding: 100px 30px;
-                gap: 25px;
-                z-index: 1001;
-                transition: var(--transition);
-            }
-
-            .nav-links.mobile-open {
-                right: 0; 
-            }
-
-            .nav-links a {
-                font-size: 1.2rem;
-                display: block;
-                width: 100%;
-            }
-
-            .nav-cta .btn-nav {
-                display: none; 
-            }
-
-            #hero { 
-                min-height: auto; 
-                width: 100vw; 
-            }
-            
-            .hero-slider-track { 
-                width: 100%; 
-            }
-            
-            .hero-slide { 
-                width: 100vw !important; 
-                flex: 0 0 100vw !important; 
-                padding: 40px 0 60px 0;
-            }
-
-            .hero-grid {
-                grid-template-columns: 1fr; 
-                gap: 40px;
-                text-align: center;
-            }
-
-            .hero-content h1 { 
-                font-size: 2.3rem; 
-                margin-bottom: 15px;
-            }
-            
-            .hero-content p {
-                font-size: 1.1rem;
-                margin-bottom: 25px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-action-buttons {
-                justify-content: center;
-            }
-
-            .hero-graphic-wrapper { 
-                height: 320px; 
-                width: 100%;
-                max-width: 450px;
-                margin: 0 auto;
-            }
-            
-            .hero-main-bg-image { 
-                width: 100%; 
-                height: 100%;
-            }
-
-            .hero-floating-badge-1 {
-                bottom: 20px;
-                padding: 12px 18px;
-            }
-            
-            .hero-floating-badge-1 .stat-number { font-size: 1.8rem; }
-            .hero-floating-badge-1 .stat-label { font-size: 0.75rem; }
-
-            .hero-floating-badge-2 {
-                top: 20px;
-                left: 15px;
-                padding: 8px 14px;
-                font-size: 0.8rem;
-            }
-
-            .slider-track .project-card { flex: 0 0 100%; }
-            .slider-prev { left: 10px; }
-            .slider-next { right: 10px; }
-
-            .about-grid, .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .whatsapp-floating {
-                bottom: 20px;
-                right: 20px;
-                width: 50px;
-                height: 50px;
-            }
-            .whatsapp-icon-svg {
-                width: 26px;
-                height: 26px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-action-buttons { 
-                flex-direction: column; 
-                align-items: stretch; 
-                gap: 10px;
-            }
-            .btn, .btn-secondary { text-align: center; width: 100%; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarlikWaterproof — Existing Building Waterproofing, Seepage &amp; Leak Specialists</title>
+  <meta name="description" content="Stop seepage permanently in existing buildings. StarlikWaterproof delivers terrace waterproofing, exterior wall dampness treatment, basement PU injection grouting, and tile-free bathroom sealing with written warranties." />
+  <meta name="keywords" content="StarlikWaterproof, existing building waterproofing, terrace waterproofing, roof leakage repair, exterior wall seepage treatment, basement injection grouting, tile-free bathroom waterproofing, dampness removal" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Digital Marketing Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StarlikWaterproof — Stop Seepage. Protect the Structure." />
+  <meta property="og:description" content="Before &amp; after waterproofing transformations, thermal leak audits, live moisture logs, and instant cost estimation for existing homes, societies, and commercial buildings." />
+  <meta property="og:image" content="assets/hero-waterproof.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="StarlikWaterproof — Existing Building Waterproofing Specialists" />
+  <meta name="twitter:description" content="Permanent leak arrest, moisture-tested handovers, and transparent BOQ waterproofing systems." />
+
+  <!-- Distinctive Architectural Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data (SEO Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "StarlikWaterproof",
+    "description": "Specialists in waterproofing existing residential, housing society, and commercial buildings: terrace membranes, exterior wall seepage treatment, basement PU injection grouting, and tile-free wet-area sealing.",
+    "url": "https://example-starlikwaterproof.com",
+    "telephone": "+91-98765-00000",
+    "areaServed": "Regional & Metropolitan Service Zones",
+    "priceRange": "$$"
+  }
+  </script>
 </head>
 <body>
-
-    <!-- WHATSAPP FLOATING BUTTON IMPLEMENTATION -->
-    <!-- Note: Replace YOUR_PHONE_NUMBER_HERE with your number, e.g., 919876543210 (Country code + mobile number) -->
-    <a href="https://wa.me/919887332760?text=Hi,%20I%20visited%20your%20website%20and%20want%20to%20query%20about%20waterproofing%20services." 
-       class="whatsapp-floating" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       title="Chat on WhatsApp">
-        <svg class="whatsapp-icon-svg" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-93.8-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.3-3.2 0-6.9-.5-10.6-.5-3.7 0-9.7 1.4-14.8 7.4-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 29.8 94.6 45.7 55.5 15.8 55.5 10.6 65.7 9.7 10.2-.9 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+  <!-- =====================================================================
+       HEADER
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="StarlikWaterproof Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Protective hydro-barrier slab mark -->
+          <rect x="3" y="23" width="30" height="8" rx="1.5" fill="#12181B"/>
+          <rect x="3" y="17" width="30" height="4" rx="1" fill="#146C7D"/>
+          <path d="M18 4C18 4 12.5 10.2 12.5 13.5C12.5 16.5376 14.9624 19 18 19C21.0376 19 23.5 16.5376 23.5 13.5C23.5 10.2 18 4 18 4Z" fill="#146C7D" stroke="#F2F5F5" stroke-width="1.4"/>
+          <path d="M16 13.2C16 14.5 17 15.6 18.2 15.8" stroke="#9BE0EC" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
-    </a>
-
-    <!-- NAVBAR LAYER -->
-    <header>
-        <div class="container nav">
-            <nav>
-            <a href="#hero" class="logo-container">
-                <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M15,20 C45,10 55,10 85,20 C85,55 70,80 50,92 C30,80 15,55 15,20 Z" fill="none" stroke="#0056b3" stroke-width="6" stroke-linejoin="round"/>
-                    <path d="M50,28 C50,28 68,48 68,60 C68,70 60,78 50,78 C40,78 32,70 32,60 C32,48 50,28 50,28 Z" fill="#0056b3"/>
-                    <polygon points="50,42 53,49 60,50 55,55 56,62 50,58 44,62 45,55 40,50 47,49" fill="white"/>
-                </svg>
-                <div class="logo-text">Starlik <span>Waterproof</span></div>
-            </a>
-            
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="active" onclick="closeMenuOnSelection()">Home</a></li>
-                <li><a href="about.html" onclick="closeMenuOnSelection()">About Us</a></li>
-                <li><a href="projects.html" onclick="closeMenuOnSelection()">Our Projects</a></li>
-                <li><a href="#contact" onclick="closeMenuOnSelection()">Contact</a></li>
-            </ul>
-
-            <div class="nav-cta">
-                <a href="#contact" class="btn-nav">Get Free Quote</a>
-                <button class="menu-toggle" id="menuToggleBtn" onclick="toggleMobileMenu()">&#9776;</button>
-            </div>
-            </nav>
+        <div class="brand-text">
+          <span class="brand-name">STARLIK<span style="color:var(--accent-terracotta);">WATERPROOF</span></span>
+          <span class="brand-tagline">Existing Building Protection</span>
         </div>
-    </header>
+      </a>
 
-    <!-- PERFECTED ONE-AT-A-TIME HERO CAROUSEL LAYER -->
-    <section id="hero">
-        <div class="hero-slider-track" id="heroTrack">
-            
-            <!-- SLIDE 1: Structural Foundations -->
-            <div class="hero-slide">
-                <div class="container hero-grid">
-                    <div class="hero-content">
-                        <span class="hero-tagline">Permanent Leak Protection</span>
-                        <h1>Smart Waterproofing Solutions For Modern Structures</h1>
-                        <p>Don't wait for minor damp patches to cause long-term structural harm. Get high-performance engineered membrane installations with full long-term warranties.</p>
-                        <div class="hero-action-buttons">
-                            <a href="contact.html" class="btn">Get Free Inspection</a>
-                            <a href="projects.html" class="btn-secondary">Explore Projects</a>
-                        </div>
-                    </div>
-                    <div class="hero-graphic-wrapper">
-                        <!-- <div class="hero-main-bg-image">[ Structural Slab Sealing Asset ]</div> -->
-                         <img src="Images/image3.jpeg" alt="Terrace Waterproofing" class="hero-main-bg-image" style="object-fit: cover;">
-                        <div class="hero-floating-badge-1">
-                            <div class="stat-number">15+</div>
-                            <div class="stat-label">Years of Corporate<br>Field Excellence</div>
-                        </div>`
-                        <div class="hero-floating-badge-2"><span>✓</span> 100% Leak-Proof Guarantee</div>
-                    </div>
-                </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#transformations">Before &amp; After</a>
+        <a href="#portfolio">Case Studies</a>
+        <a href="#estimator">Cost Estimator</a>
+        <a href="#client-hub">Inspection Log</a>
+        <a href="#process">Method</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="availability-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          24-Hr Leak Audits Open
+        </span>
+        <a href="#contact" class="btn btn-primary btn-sm">Free Leak Audit</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#transformations">Before &amp; After Lab</a>
+    <a href="#portfolio">Waterproofing Case Studies</a>
+    <a href="#estimator">Cost &amp; Warranty Estimator</a>
+    <a href="#client-hub">Client Inspection Hub</a>
+    <a href="#process">5-Stage Sealing Method</a>
+    <a href="#faq">Common Seepage Questions</a>
+    <a href="#contact" class="btn btn-primary">Book Free Leak Inspection</a>
+  </nav>
+
+  <main id="top">
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-datum">
+            <span class="datum-tag"><strong>SW / 01</strong> &nbsp;Existing Buildings Only</span>
+            <span class="datum-tag">Zero-Break Options</span>
+          </div>
+
+          <h1 class="hero-title">
+            Stop seepage. <span class="accent-word">Protect</span> the structure.
+          </h1>
+
+          <p class="hero-lead">
+            <strong>StarlikWaterproof</strong> diagnoses and permanently seals leaks in existing homes, housing societies, and commercial buildings—from cracked terraces and damp exterior walls to active basement seepage and tile-free bathroom rehab.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#transformations" class="btn btn-dark">See Before &amp; After</a>
+            <a href="#estimator" class="btn btn-outline">Estimate My Repair</a>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div class="hero-trust-item">
+              <span>Written Warranty</span>
+              <span>Up to 10-Year Leak-Free</span>
             </div>
-
-            <!-- SLIDE 2: Terrace Coating Systems -->
-            <div class="hero-slide">
-                <div class="container hero-grid">
-                    <div class="hero-content">
-                        <span class="hero-tagline">Advanced Thermal Systems</span>
-                        <h1>High-End Terrace Coating & Heat Insulation</h1>
-                        <p>Protect your roof podiums and outdoor terraces from intense thermal cracking and heavy monsoon seepage with our advanced elastomeric barriers.</p>
-                        <div class="hero-action-buttons">
-                            <a href="contact.html" class="btn">Book Flat Roof Audit</a>
-                            <a href="about.html" class="btn-secondary">Our Methodology</a>
-                        </div>
-                    </div>
-                    <div class="hero-graphic-wrapper">
-                       <img src="Images/image9.jpeg" alt="Structural Waterproofing" class="hero-main-bg-image" style="object-fit: cover;">
-                        <div class="hero-floating-badge-1">
-                            <div class="stat-number">4M+</div>
-                            <div class="stat-label">Square Feet Seated<br>& Certified Dry</div>
-                        </div>
-                        <div class="hero-floating-badge-2"><span>✓</span> UV-Reflective Certified</div>
-                    </div>
-                </div>
+            <div class="hero-trust-item">
+              <span>Diagnostics</span>
+              <span>Moisture &amp; Thermal Scan</span>
             </div>
-
-            <!-- SLIDE 3: Sub-level Pressure Injections -->
-            <div class="hero-slide">
-                <div class="container hero-grid">
-                    <div class="hero-content">
-                        <span class="hero-tagline">Polyurethane Injection Desk</span>
-                        <h1>Basement Seepage Counter Solutions</h1>
-                        <p>Stop deep subterranean ground water pressure instantly using precision chemical grout injection techniques tailored for retaining walls.</p>
-                        <div class="hero-action-buttons">
-                            <a href="contact.html" class="btn">Request Grout Injection</a>
-                            <a href="contact.html" class="btn-secondary">Emergency Desk</a>
-                        </div>
-                    </div>
-                    <div class="hero-graphic-wrapper">
-                        <img src="Images/image14.jpeg" alt="Chemical Grouting" class="hero-main-bg-image" style="object-fit: cover;">
-                        <div class="hero-floating-badge-1">
-                            <div class="stat-number">10K+</div>
-                            <div class="stat-label">Basement Cracks<br>Permanently Sealed</div>
-                        </div>
-                        <div class="hero-floating-badge-2"><span>✓</span> Zero Structural Damage</div>
-                    </div>
-                </div>
+            <div class="hero-trust-item">
+              <span>Verification</span>
+              <span>48-Hr Ponding Test</span>
             </div>
-
+          </div>
         </div>
 
-        <div class="hero-slider-dots" id="heroDots">
-            <div class="hero-dot active" onclick="gotoHeroSlide(0)"></div>
-            <div class="hero-dot" onclick="gotoHeroSlide(1)"></div>
-            <div class="hero-dot" onclick="gotoHeroSlide(2)"></div>
+        <div class="hero-visual">
+          <div class="hero-float-card" aria-label="Sample moisture audit reading">
+            <div class="float-label">
+              <span class="status-dot" aria-hidden="true"></span>
+              Verified Handover
+            </div>
+            <div class="float-title">Oakwood Society Terrace</div>
+            <div class="float-bar"><span></span></div>
+            <div class="float-meta">
+              <span>86% → 9% Dry</span>
+              <strong>Test Passed</strong>
+            </div>
+          </div>
+
+          <figure class="hero-frame">
+            <img src="assets/hero-waterproof.jpg" alt="Freshly waterproofed modern concrete rooftop terrace with rain beading cleanly on sealed elastomeric membrane by StarlikWaterproof" />
+            <figcaption class="hero-plate-caption">
+              <div>
+                <div class="plate-code">FIG. 01 — Multi-Coat Elastomeric Membrane</div>
+                <div class="plate-title">Sealed Rooftop Deck System</div>
+              </div>
+              <span class="hero-plate-badge">Zero Absorption · 10-Yr Spec</span>
+            </figcaption>
+          </figure>
         </div>
+      </div>
     </section>
 
-    <!-- ABOUT US SECTION -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">Who We Are</h2>
-            <div class="about-grid">
-                <!-- <div class="placeholder-image about-image">
-                    [ Team / Working On-Site Image ]
-                </div> -->
-                <div class="about-image">
-                    <img src="Images/image2.jpeg" alt="Team at Work" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                </div>
-                <div class="about-text">
-                    <h3>Over 15 Years of Keeping Structures Bone Dry</h3>
-                    <p>We specialized in advanced membrane technologies, crystalline injection systems, and baseline structural sealing. Our team provides robust solutions for basements, terraces, and commercial facades.</p>
-                    <div class="about-features">
-                        <div class="feature-item">100% Leak-Proof Warranty</div>
-                        <div class="feature-item">Certified Materials Only</div>
-                        <div class="feature-item">Free Thermal Imaging</div>
-                        <div class="feature-item">Licensed Structural Experts</div>
-                    </div>
-                </div>
-            </div>
+    <!-- =====================================================================
+         METRICS BAND
+         ===================================================================== -->
+    <section class="metrics-band" aria-label="StarlikWaterproof track record">
+      <div class="container metrics-grid">
+        <div class="metric-cell reveal">
+          <div class="metric-value">1,400<span>+</span></div>
+          <div class="metric-label">Buildings Sealed</div>
+          <div class="metric-sub">Existing homes, towers &amp; offices</div>
         </div>
+        <div class="metric-cell reveal">
+          <div class="metric-value">10<span>-Yr</span></div>
+          <div class="metric-label">Written Warranty</div>
+          <div class="metric-sub">Backed by documented QC tests</div>
+        </div>
+        <div class="metric-cell reveal">
+          <div class="metric-value">48<span>hr</span></div>
+          <div class="metric-label">Ponding Verification</div>
+          <div class="metric-sub">Tested before handover sign-off</div>
+        </div>
+        <div class="metric-cell reveal">
+          <div class="metric-value">24<span>hr</span></div>
+          <div class="metric-label">Site Audit Dispatch</div>
+          <div class="metric-sub">Moisture meter source diagnosis</div>
+        </div>
+      </div>
     </section>
 
-    <!-- COMPLETED PROJECTS PORTFOLIO -->
-    <section id="projects">
-        <div class="container" style="position: relative;">
-            <h2 class="section-title">Completed Projects</h2>
-            
-            <div class="project-filter">
-                <button class="filter-btn active" onclick="filterProjects('all')">All Works</button>
-                <button class="filter-btn" onclick="filterProjects('residential')">Residential</button>
-                <button class="filter-btn" onclick="filterProjects('commercial')">Commercial</button>
-            </div>
+    <!-- =====================================================================
+         BEFORE & AFTER TRANSFORMATION LAB
+         ===================================================================== -->
+    <section class="section" id="transformations">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">02 / Proof in the Slab</div>
+            <h2 class="section-title">Drag to compare seepage before &amp; after.</h2>
+            <p class="section-subtitle">
+              Real waterproofing treats the structural source—not just a coat of paint over damp plaster. Slide across each existing-building case study to inspect the full surface rehabilitation.
+            </p>
+          </div>
 
-            <!-- Arrows -->
-            <button class="slider-nav-btn slider-prev" id="prevBtn" onclick="moveSlider(-1)" disabled>&lsaquo;</button>
-            <button class="slider-nav-btn slider-next" id="nextBtn" onclick="moveSlider(1)">&rsaquo;</button>
-
-            <div class="slider-wrapper">
-                <div class="slider-track" id="projectGrid">
-                    <!-- Cards loop injection point -->
-                </div>
-            </div>
-
-            <div class="slider-dots" id="sliderDots">
-                <!-- Navigation dots map -->
-            </div>
+          <div class="ba-tabs" role="tablist" aria-label="Before and after waterproofing projects" id="baTabs">
+            <!-- Rendered by app.js -->
+          </div>
         </div>
+
+        <div class="ba-workspace reveal">
+          <div class="ba-stage-wrap">
+            <div
+              class="ba-stage"
+              id="baStage"
+              role="slider"
+              tabindex="0"
+              aria-label="Before and after waterproofing slider"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+            >
+              <img class="ba-img" id="baAfterImg" src="assets/wp2-after.jpg" alt="Sealed exterior building facade after StarlikWaterproof treatment" />
+              <div class="ba-before-layer" id="baBeforeLayer">
+                <img class="ba-img" id="baBeforeImg" src="assets/wp2-before.jpg" alt="Water-stained peeling building facade before StarlikWaterproof treatment" />
+              </div>
+              <span class="ba-tag ba-tag-before">Before</span>
+              <span class="ba-tag ba-tag-after">After</span>
+              <div class="ba-handle-line" id="baHandleLine"></div>
+              <div class="ba-handle-knob" id="baHandleKnob" aria-hidden="true">↔</div>
+            </div>
+
+            <div class="ba-controls">
+              <span class="ba-hint" id="baHint">Drag divider or use ← / → arrow keys · Split: 50%</span>
+              <div class="ba-snap-group">
+                <button type="button" class="snap-btn" data-snap="88">Before</button>
+                <button type="button" class="snap-btn active" data-snap="50">50 / 50</button>
+                <button type="button" class="snap-btn" data-snap="12">After</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ba-ledger" id="baLedger" aria-live="polite">
+            <!-- Populated dynamically by app.js -->
+          </aside>
+        </div>
+      </div>
     </section>
 
-    <!-- CONTACT US SECTION -->
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title">Request a Callback</h2>
-            <div class="contact-grid">
-                <div class="contact-info-box">
-                    <h3>Let's Talk Strategy</h3>
-                    <p style="margin-bottom: 20px; color: var(--gray);">Don't let a minor damp spot turn into a major structural cost.</p>
-                    <div class="contact-method">
-                        <h4>Call Directly</h4>
-                        <p>+1 (555) 019-2834</p>
-                    </div>
-                    <div class="contact-method">
-                        <h4>Email Us</h4>
-                        <p>support@starlikwaterproof.com</p>
-                    </div>
-                    <div class="contact-method">
-                        <h4>Service Coverage</h4>
-                        <p>Metro Area & Surrounding Regions</p>
-                    </div>
-                </div>
-                
-                <div class="contact-form">
-                    <form id="leadForm" onsubmit="handleFormSubmit(event)">
-                        <div class="form-group">
-                            <label for="name">Full Name</label>
-                            <input type="text" id="name" class="form-control" placeholder="John Doe" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" class="form-control" placeholder="X-XXX-XXX-XXXX" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="service">Required Service</label>
-                            <select id="service" class="form-control">
-                                <option>Basement Waterproofing</option>
-                                <option>Terrace/Roof Sealing</option>
-                                <option>Bathroom Expansion Joint Sealing</option>
-                                <option>Commercial Polyurethane Injection</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Describe the Issue (Optional)</label>
-                            <textarea id="message" class="form-control" rows="4" placeholder="E.g., Dampness on basement wall..."></textarea>
-                        </div>
-                        <button type="submit" class="btn" style="width: 100%;">Book Free Consultation</button>
-                    </form>
-                </div>
-            </div>
+    <!-- =====================================================================
+         FILTERABLE CASE STUDIES & SERVICES
+         ===================================================================== -->
+    <section class="section section-alt" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">03 / Waterproofing Systems</div>
+            <h2 class="section-title">Existing-building repairs &amp; full dossiers.</h2>
+            <p class="section-subtitle">
+              Every leak pathway needs a different engineered membrane. Browse completed terrace, wall, basement, bathroom, and expansion-joint rehabilitations and open any dossier for chemical specs.
+            </p>
+          </div>
+          <div class="filter-bar" id="portfolioFilters" role="group" aria-label="Filter case studies by area">
+            <!-- Rendered by app.js -->
+          </div>
         </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
     </section>
 
-    <!-- HIGH-END FOOTER DESIGN -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                
-                <div class="footer-col">
-                    <div class="logo-container" style="margin-bottom: 20px;">
-                        <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M15,20 C45,10 55,10 85,20 C85,55 70,80 50,92 C30,80 15,55 15,20 Z" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
-                            <path d="M50,28 C50,28 68,48 68,60 C68,70 60,78 50,78 C40,78 32,70 32,60 C32,48 50,28 50,28 Z" fill="white"/>
-                            <polygon points="50,42 53,49 60,50 55,55 56,62 50,58 44,62 45,55 40,50 47,49" fill="#111315"/>
-                        </svg>
-                        <div class="logo-text" style="color: white;">Starlik <span style="color: var(--text-muted);">Waterproof</span></div>
-                    </div>
-                    <p>We provide award-winning industrial, commercial, and residential waterproofing treatments. Keeping engineering assets secure and structural systems dry since 2011.</p>
-                    <div class="footer-socials">
-                        <div class="social-icon-placeholder">FB</div>
-                        <div class="social-icon-placeholder">LN</div>
-                        <div class="social-icon-placeholder">X</div>
-                        <div class="social-icon-placeholder">IG</div>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#hero">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#projects">Our Projects</a></li>
-                        <li><a href="#contact">Contact Support</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Services</h3>
-                    <ul class="footer-links">
-                        <li><a href="#contact">Terrace Sealing</a></li>
-                        <li><a href="#contact">Basement Injection</a></li>
-                        <li><a href="#contact">Expansion Joints</a></li>
-                        <li><a href="#contact">Facade Coating</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Get In Touch</h3>
-                    <div class="footer-contact-item">
-                        <span>📍</span>
-                        <p>102 Innovation Way, Suite 400, Corporate District</p>
-                    </div>
-                    <div class="footer-contact-item">
-                        <span>📞</span>
-                        <p>+1 (555) 019-2834</p>
-                    </div>
-                    <div class="footer-contact-item">
-                        <span>✉️</span>
-                        <p>support@starlikwaterproof.com</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Starlik Waterproof. All rights reserved across production layouts.</p>
-                <div class="footer-bottom-links">
-                    <a href="#hero">Privacy Policy</a>
-                    <a href="#hero">Terms of Service</a>
-                </div>
-            </div>
+    <!-- =====================================================================
+         INTERACTIVE WATERPROOFING COST & WARRANTY ESTIMATOR
+         ===================================================================== -->
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">04 / Treatment Estimator</div>
+            <h2 class="section-title">Estimate repair cost &amp; warranty instantly.</h2>
+            <p class="section-subtitle">
+              Select the affected area of your existing building, surface size, and membrane grade for an indicative budget range and curing duration—ready to attach to your free leak audit.
+            </p>
+          </div>
+          <div class="currency-toggle" role="group" aria-label="Select currency">
+            <button type="button" class="currency-btn active" data-currency="INR">INR (₹)</button>
+            <button type="button" class="currency-btn" data-currency="USD">USD ($)</button>
+          </div>
         </div>
-    </footer>
 
-    <!-- INTERACTIVE JAVASCRIPT ENGINE -->
-    <script>
-        // --- HERO SLIDER ENGINE ---
-        let currentHeroSlide = 0;
-        const totalHeroSlides = 3;
-        let heroInterval = setInterval(autoMoveHeroSlider, 5000); 
+        <div class="estimator-grid reveal">
+          <div class="estimator-controls">
+            <div>
+              <div class="est-group-label">
+                <span>1. Affected Building Area</span>
+              </div>
+              <div class="est-type-grid" id="estTypeGrid">
+                <!-- Rendered by app.js -->
+              </div>
+            </div>
 
-        function updateHeroSlider() {
-            const track = document.getElementById('heroTrack');
-            const dots = document.querySelectorAll('.hero-dot');
-            track.style.transform = `translateX(-${currentHeroSlide * 100}vw)`;
-            dots.forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === currentHeroSlide);
-            });
-        }
+            <div>
+              <div class="est-group-label">
+                <span>2. Approximate Surface Area</span>
+                <span class="est-area-readout" id="estAreaReadout">1,200 sq ft</span>
+              </div>
+              <input type="range" class="est-slider" id="estAreaSlider" min="100" max="10000" step="100" value="1200" aria-label="Surface area in square feet" />
+              <div class="slider-scale">
+                <span>100 sq ft</span>
+                <span>2,500 sq ft</span>
+                <span>6,000 sq ft</span>
+                <span>10,000 sq ft</span>
+              </div>
+            </div>
 
-        function autoMoveHeroSlider() {
-            currentHeroSlide = (currentHeroSlide + 1) % totalHeroSlides;
-            updateHeroSlider();
-        }
+            <div>
+              <div class="est-group-label">
+                <span>3. Membrane &amp; Warranty Grade</span>
+              </div>
+              <div class="est-tier-grid" id="estTierGrid">
+                <!-- Rendered by app.js -->
+              </div>
+            </div>
 
-        function gotoHeroSlide(slideIndex) {
-            clearInterval(heroInterval); 
-            currentActiveIndex = slideIndex; 
-            currentHeroSlide = slideIndex;
-            updateHeroSlider();
-            heroInterval = setInterval(autoMoveHeroSlider, 5000); 
-        }
+            <div>
+              <div class="est-group-label">
+                <span>4. Diagnostic &amp; Protection Add-Ons</span>
+              </div>
+              <div class="est-addon-grid" id="estAddonGrid">
+                <!-- Rendered by app.js -->
+              </div>
+            </div>
+          </div>
 
-        // --- MOBILE NAVBAR SYSTEM ---
-        function toggleMobileMenu() {
-            const menu = document.getElementById('navLinks');
-            const toggleBtn = document.getElementById('menuToggleBtn');
-            
-            menu.classList.toggle('mobile-open');
-            if (menu.classList.contains('mobile-open')) {
-                toggleBtn.innerHTML = '&times;'; 
-                toggleBtn.style.fontSize = '2.4rem';
-                toggleBtn.style.lineHeight = '36px';
-            } else {
-                toggleBtn.innerHTML = '&#9776;'; 
-                toggleBtn.style.fontSize = '1.8rem';
-                toggleBtn.style.lineHeight = '30px';
-            }
-        }
+          <aside class="estimator-output" aria-live="polite">
+            <div>
+              <div class="est-out-kicker">Indicative Treatment Range</div>
+              <div class="est-price-range" id="estPriceRange">₹78,000 – ₹96,000</div>
+              <div class="est-rate-line" id="estRateLine">Based on ₹65 – ₹80 / sq ft · Elastomeric PU (7-Yr)</div>
+            </div>
 
-        function closeMenuOnSelection() {
-            const menu = document.getElementById('navLinks');
-            const toggleBtn = document.getElementById('menuToggleBtn');
-            menu.classList.remove('mobile-open');
-            toggleBtn.innerHTML = '&#9776;'; 
-            toggleBtn.style.fontSize = '1.8rem';
-        }
+            <div class="est-summary-stats">
+              <div>
+                <div class="est-stat-label">Application &amp; Cure</div>
+                <div class="est-stat-val" id="estTimeline">4 – 6 Days</div>
+              </div>
+              <div>
+                <div class="est-stat-label">Written Warranty</div>
+                <div class="est-stat-val" id="estContingency">7-Year Spec</div>
+              </div>
+            </div>
 
-        // --- PROJECTS DATA PACK ---
-        const projectsData = [
-            { id: 1, title: "Jaipur Project", category: "commercial", details: "Premium structural expansion joint installations and subterranean retaining wall execution treatments.", imgDesc: "Jaipur Commercial Facility" },
-            { id: 2, title: "Sikar Project", category: "residential", details: "Comprehensive multi-tier terrace PU liquid membrane layouts with heat reflective insulation finishes.", imgDesc: "Sikar Residential Villa" },
-            { id: 3, title: "Delhi Project", category: "commercial", details: "Advanced sub-level concrete crystalline injection setup to permanently neutralize floor water table pressure.", imgDesc: "Delhi Business Plaza" },
-            { id: 4, title: "Ajmer Project", category: "residential", details: "Full external brick-bat facade protection layout ensuring structural protection during monsoon windows.", imgDesc: "Ajmer Estate House" }
-        ];
+            <div>
+              <div class="est-stat-label">Typical Treatment Cost Allocation</div>
+              <div class="breakdown-bar" aria-hidden="true">
+                <div class="seg-found" style="width: 18%"></div>
+                <div class="seg-struct" style="width: 24%"></div>
+                <div class="seg-env" style="width: 42%"></div>
+                <div class="seg-finish" style="width: 16%"></div>
+              </div>
+              <div class="breakdown-legend" id="estBreakdownLegend">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
 
-        let currentActiveIndex = 0;
-        let activeDataSubset = [...projectsData];
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button type="button" class="btn btn-primary btn-block" id="attachEstimateBtn">
+                Attach Estimate &amp; Book Leak Audit →
+              </button>
+              <p class="est-disclaimer">
+                Indicative planning estimate for existing buildings. Exact quotation is finalized after pinless moisture testing, crack mapping, and on-site inspection.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-        function displayProjects(data) {
-            const grid = document.getElementById('projectGrid');
-            grid.innerHTML = '';
-            
-            data.forEach(proj => {
-                const card = document.createElement('div');
-                card.className = 'project-card';
-                card.innerHTML = `
-                    <div class="project-img-holder">
-                        <div style="width:100%; height:100%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; color:#718096; font-weight:600; font-size:0.9rem;">
-                            [ ${proj.imgDesc} Graphic ]
-                        </div>
-                        <div class="project-overlay">
-                            <svg class="eye-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                            <span>View Gallery</span>
-                        </div>
+    <!-- =====================================================================
+         CLIENT INSPECTION HUB & INTERACTIONS
+         ===================================================================== -->
+    <section class="section section-alt" id="client-hub">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">05 / Client Inspection Hub</div>
+            <h2 class="section-title">Proof of dryness at every stage.</h2>
+            <p class="section-subtitle">
+              Building committees, homeowners, and facility managers receive documented moisture logs—never vague promises. Explore the live sample workspace below or send a question to our waterproofing engineer.
+            </p>
+          </div>
+        </div>
+
+        <div class="hub-grid reveal">
+          <!-- Interactive Portal Mockup -->
+          <div class="portal-shell">
+            <div class="portal-topbar">
+              <div class="portal-project-id">
+                <span class="status-dot" aria-hidden="true"></span>
+                <strong>AUDIT PORTAL</strong> · Site SW-2026-42 (Terrace &amp; Parapet)
+              </div>
+              <span class="mono" style="font-size:0.72rem; opacity:0.8;">Day 5 of 6</span>
+            </div>
+
+            <div class="portal-tabs" role="tablist" aria-label="Inspection portal views">
+              <button type="button" class="portal-tab active" data-portal="log" role="tab" aria-selected="true">Moisture Log</button>
+              <button type="button" class="portal-tab" data-portal="approvals" role="tab" aria-selected="false">Leak-Zone Sign-Off</button>
+              <button type="button" class="portal-tab" data-portal="qa" role="tab" aria-selected="false">Ask Engineer</button>
+            </div>
+
+            <div class="portal-body">
+              <div class="portal-panel active" id="portal-log" role="tabpanel">
+                <div class="log-list">
+                  <article class="log-entry">
+                    <div class="log-entry-head">
+                      <span class="log-week">DAY 05 · PONDING VERIFICATION</span>
+                      <span class="status-pill status-verified">Zero Drops</span>
                     </div>
-                    <div class="project-info">
-                        <h3>${proj.title}</h3>
-                        <p>${proj.details}</p>
+                    <h4>48-Hour Terrace Flood Test Passed</h4>
+                    <p>Drain outlets plugged and slab flooded to 50mm depth. Ceiling underside scanned beneath all 4 top-floor apartments — pinless moisture reading held steady at 9% dry baseline.</p>
+                  </article>
+                  <article class="log-entry">
+                    <div class="log-entry-head">
+                      <span class="log-week">DAY 03 · MEMBRANE APPLICATION</span>
+                      <span class="status-pill status-active">Curing</span>
                     </div>
-                `;
-                grid.appendChild(card);
-            });
-            
-            currentActiveIndex = 0;
-            updateSliderPosition();
-            buildDots();
-        }
+                    <h4>Reinforced PU Coat #1 &amp; #2 with Fiberglass Mesh</h4>
+                    <p>45gsm fiberglass mesh embedded over parapet cove fillets and rainwater scuppers. Achieved 1.4mm wet film thickness across 2,800 sq ft terrace deck.</p>
+                  </article>
+                  <article class="log-entry">
+                    <div class="log-entry-head">
+                      <span class="log-week">DAY 01 · DIAGNOSTICS &amp; PREP</span>
+                      <span class="status-pill status-verified">QC Signed</span>
+                    </div>
+                    <h4>Mechanical Grinding, V-Cut Crack Chase &amp; Salt Wash</h4>
+                    <p>Initial moisture mapped at 86% WME around two expansion cracks. Loose plaster removed, cracks V-grooved and filled with polymer-modified repair mortar.</p>
+                  </article>
+                </div>
+              </div>
 
-        function filterProjects(category) {
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            if (event && event.target && event.target.tagName === 'BUTTON') {
-                event.target.classList.add('active');
-            }
-            activeDataSubset = category === 'all' ? projectsData : projectsData.filter(p => p.category === category);
-            displayProjects(activeDataSubset);
-        }
+              <div class="portal-panel" id="portal-approvals" role="tabpanel">
+                <div class="approval-summary">
+                  <span>Committee Demo: Sign off treated zones</span>
+                  <strong id="approvalCounter">2 / 4 Approved</strong>
+                </div>
+                <div class="approval-list" id="approvalList">
+                  <!-- Rendered by app.js -->
+                </div>
+              </div>
 
-        function moveSlider(direction) {
-            const maxIndex = getMaxScrollIndex();
-            currentActiveIndex += direction;
-            if (currentActiveIndex < 0) currentActiveIndex = 0;
-            if (currentActiveIndex > maxIndex) currentActiveIndex = maxIndex;
-            updateSliderPosition();
-        }
+              <div class="portal-panel" id="portal-qa" role="tabpanel">
+                <div class="qa-feed" id="qaFeed">
+                  <!-- Rendered by app.js -->
+                </div>
+                <form class="qa-form" id="qaForm">
+                  <div class="qa-form-row">
+                    <input type="text" class="input-control" id="qaName" placeholder="Your name (optional)" />
+                    <input type="text" class="input-control" id="qaQuestion" placeholder="Ask about seepage, tiles, monsoon cure time..." required />
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                    <span class="mono" style="font-size:0.7rem; color:var(--ink-muted);">Demo questions save locally in your browser.</span>
+                    <button type="submit" class="btn btn-dark btn-sm">Ask Engineer</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
 
-        function getMaxScrollIndex() {
-            const track = document.getElementById('projectGrid');
-            if (!track.children.length) return 0;
-            const cardWidth = track.children[0].getBoundingClientRect().width + 30; 
-            const trackVisibleWidth = track.parentElement.getBoundingClientRect().width;
-            const totalCards = track.children.length;
-            const cardsInView = Math.floor(trackVisibleWidth / cardWidth) || 1;
-            const targetMax = totalCards - cardsInView;
-            return targetMax < 0 ? 0 : targetMax;
-        }
+          <!-- Client Testimonials & Interactions -->
+          <div class="stories-stack">
+            <article class="story-card">
+              <div class="story-head">
+                <span class="story-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="story-ref">REF: SW-01 · Housing Society</span>
+              </div>
+              <p class="story-quote">
+                “Two painters failed to stop our terrace ceiling dripping during monsoons. StarlikWaterproof traced the parapet cold joint with a moisture meter, ran a 48-hour flood test, and our top floor has been completely dry ever since.”
+              </p>
+              <div class="story-author">
+                <div>
+                  <strong>Rajeshwar Kulkarni</strong>
+                  <span>Society Chairman · Crestview Apartments</span>
+                </div>
+                <span class="mono">Sealed 2026</span>
+              </div>
+            </article>
 
-        function updateSliderPosition() {
-            const track = document.getElementById('projectGrid');
-            if (!track.children.length) return;
-            const cardWidth = track.children[0].getBoundingClientRect().width + 30; 
-            track.style.transform = `translateX(-${currentActiveIndex * cardWidth}px)`;
-            document.getElementById('prevBtn').disabled = currentActiveIndex === 0;
-            document.getElementById('nextBtn').disabled = currentActiveIndex >= getMaxScrollIndex();
-            updateActiveDot();
-        }
+            <article class="story-card">
+              <div class="story-head">
+                <span class="story-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="story-ref">REF: SW-02 · Exterior Wall</span>
+              </div>
+              <p class="story-quote">
+                “Our bedroom wall kept bubbling with white salt flakes every August. Their elastomeric exterior system sealed the hairline cracks cleanly without altering our building’s architecture.”
+              </p>
+              <div class="story-author">
+                <div>
+                  <strong>Neha &amp; Sameer Verma</strong>
+                  <span>Homeowners · South Elevation Seepage Rehab</span>
+                </div>
+                <span class="mono">Sealed 2026</span>
+              </div>
+            </article>
 
-        function buildDots() {
-            const dotsContainer = document.getElementById('sliderDots');
-            dotsContainer.innerHTML = '';
-            const steps = getMaxScrollIndex() + 1;
-            if (steps <= 1) return; 
-            for (let i = 0; i < steps; i++) {
-                const dot = document.createElement('div');
-                dot.className = `dot ${i === currentActiveIndex ? 'active' : ''}`;
-                dot.onclick = () => { currentActiveIndex = i; updateSliderPosition(); };
-                dotsContainer.appendChild(dot);
-            }
-        }
+            <article class="story-card">
+              <div class="story-head">
+                <span class="story-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="story-ref">REF: SW-03 · Basement</span>
+              </div>
+              <p class="story-quote">
+                “We had active groundwater weeping through our commercial basement retaining wall. PU injection grouting halted the flow the same afternoon and crystalline coating keeps the floor bone dry.”
+              </p>
+              <div class="story-author">
+                <div>
+                  <strong>Anirudh Deshpande</strong>
+                  <span>Facility Manager · Harborline Plaza</span>
+                </div>
+                <span class="mono">Sealed 2025</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        function updateActiveDot() {
-            const dots = document.querySelectorAll('.slider-dots .dot');
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentActiveIndex);
-            });
-        }
+    <!-- =====================================================================
+         5-STAGE WATERPROOFING METHOD (DARK BAND)
+         ===================================================================== -->
+    <section class="section section-dark" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">06 / Application Discipline</div>
+            <h2 class="section-title">Five engineered stages that stop leaks for good.</h2>
+            <p class="section-subtitle">
+              Waterproofing fails when contractors skip surface prep or rush drying times. Inspect each stage of the StarlikWaterproof protocol below.
+            </p>
+          </div>
+        </div>
 
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('name').value;
-            alert(`Thank you ${name}! Request logged successfully.`);
-            document.getElementById('leadForm').reset();
-        }
+        <div class="process-rail" id="processRail" role="tablist" aria-label="Waterproofing stages">
+          <!-- Rendered by app.js -->
+        </div>
 
-        window.onload = () => displayProjects(projectsData);
-        window.addEventListener('resize', () => {
-            updateSliderPosition();
-            updateHeroSlider(); 
-        });
+        <div class="stage-detail-card" id="stageDetailCard" aria-live="polite">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
 
-        window.addEventListener('scroll', () => {
-            let scrollPos = window.scrollY;
-            const sections = document.querySelectorAll('section');
-            const links = document.querySelectorAll('.nav-links a');
-            
-            if (scrollPos < 100) {
-                links.forEach(lnk => lnk.classList.remove('active'));
-                document.querySelector('.nav-links a[href="#hero"]').classList.add('active');
-                return;
-            }
+    <!-- =====================================================================
+         FAQ ACCORDION (SEO & OBJECTION HANDLING)
+         ===================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">07 / Straight Answers</div>
+            <h2 class="section-title">Questions building owners ask before sealing.</h2>
+          </div>
+        </div>
+        <div class="faq-list" id="faqList">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
 
-            sections.forEach(sec => {
-                let sectionId = sec.id;
-                if (scrollPos >= (sec.offsetTop - 160) && scrollPos < (sec.offsetTop + sec.offsetHeight - 160)) {
-                    links.forEach(lnk => {
-                        lnk.classList.remove('active');
-                        if (lnk.getAttribute('href') === `#${sectionId}`) {
-                            lnk.classList.add('active');
-                        }
-                    });
-                }
-            });
-        });
-    </script>
+    <!-- =====================================================================
+         FREE LEAK AUDIT & CONSULTATION FORM
+         ===================================================================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-grid reveal">
+          <div class="contact-info-card">
+            <div>
+              <div class="eyebrow" style="color:#9be0ec;">08 / Book Free Leak Audit</div>
+              <h3>Stop guessing where the water enters.</h3>
+            </div>
+            <p>
+              Our site engineer visits your existing building with moisture meters, checks cracks, slopes, joints, and plumbing lines, and provides a clear written remediation BOQ.
+            </p>
+            <div class="contact-details">
+              <div class="contact-detail-row">
+                <span>StarlikWaterproof Helpline</span>
+                <span>+91 98765 00000 &nbsp;·&nbsp; Editable Client Placeholder</span>
+              </div>
+              <div class="contact-detail-row">
+                <span>Inspection Desk Email</span>
+                <span>hello@starlikwaterproof.example</span>
+              </div>
+              <div class="contact-detail-row">
+                <span>Service Hours</span>
+                <span>Mon – Sat, 9 AM – 7 PM · Emergency Active-Leak Support</span>
+              </div>
+            </div>
+            <div class="sla-badge">
+              <span class="status-dot" style="background:#9be0ec; box-shadow:0 0 0 3px rgba(155,224,236,0.22);"></span>
+              Moisture audit scheduled within 24 hours · Written warranty specs
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <div class="attached-estimate-chip" id="attachedEstimateChip">
+              <span id="attachedEstimateText"></span>
+              <button type="button" id="removeEstimateBtn" aria-label="Remove attached estimate">✕</button>
+            </div>
+
+            <form id="consultationForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="leadName">Full Name *</label>
+                  <input type="text" id="leadName" class="input-control" placeholder="e.g., Suresh Patil" required />
+                  <span class="form-error">Please enter your name.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="leadPhone">Phone / WhatsApp *</label>
+                  <input type="tel" id="leadPhone" class="input-control" placeholder="+91 mobile number" required />
+                  <span class="form-error">Please enter a valid contact number.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="leadEmail">Email Address *</label>
+                  <input type="email" id="leadEmail" class="input-control" placeholder="you@domain.com" required />
+                  <span class="form-error">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="leadType">Leak Area / Service</label>
+                  <select id="leadType" class="input-control">
+                    <option value="Terrace / Roof Waterproofing">Terrace / Roof Waterproofing</option>
+                    <option value="Exterior Wall Seepage">Exterior Wall Seepage</option>
+                    <option value="Basement PU Grouting">Basement / Lift-Pit Grouting</option>
+                    <option value="Bathroom Tile-Free Seal">Bathroom Tile-Free Sealing</option>
+                    <option value="Expansion Joints & Cracks">Expansion Joints &amp; Cracks</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="leadLocation">Building Name &amp; Area</label>
+                  <input type="text" id="leadLocation" class="input-control" placeholder="Society / locality / city" />
+                </div>
+
+                <div class="form-field">
+                  <label for="leadTimeline">Leak Severity</label>
+                  <select id="leadTimeline" class="input-control">
+                    <option value="Active Dripping / Urgent">Active Dripping (Urgent)</option>
+                    <option value="Damp Patches / Efflorescence">Damp Patches / Salt Peeling</option>
+                    <option value="Pre-Monsoon Prevention">Hairline Cracks / Pre-Monsoon</option>
+                  </select>
+                </div>
+
+                <div class="form-field full">
+                  <label for="leadNotes">Problem Description</label>
+                  <textarea id="leadNotes" class="input-control" placeholder="Describe building age, floors affected, approximate sq ft, and whether previous coating was tried..."></textarea>
+                </div>
+
+                <div class="form-field full">
+                  <button type="submit" class="btn btn-primary btn-block">Book Free Leak Inspection</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-success-box" id="formSuccessBox" role="status" aria-live="polite">
+              <h4>Leak audit request received.</h4>
+              <p id="successMessageText">Thank you—StarlikWaterproof has logged your inspection request.</p>
+              <button type="button" class="btn btn-outline btn-sm" id="sendAnotherBtn">Submit Another Inquiry</button>
+            </div>
+
+            <div class="saved-inquiries" id="savedInquiriesNote">
+              No demo audit requests stored in this browser yet.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="23" width="30" height="8" rx="1.5" fill="#F2F5F5"/>
+              <rect x="3" y="17" width="30" height="4" rx="1" fill="#6CC4D4"/>
+              <path d="M18 4C18 4 12.5 10.2 12.5 13.5C12.5 16.5376 14.9624 19 18 19C21.0376 19 23.5 16.5376 23.5 13.5C23.5 10.2 18 4 18 4Z" fill="#146C7D" stroke="#F2F5F5" stroke-width="1.4"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name" style="color:#fff;">STARLIK<span style="color:#6cc4d4;">WATERPROOF</span></span>
+              <span class="brand-tagline" style="color:#a2b1b5;">Existing Building Protection</span>
+            </div>
+          </div>
+          <p>
+            Engineered waterproofing solutions for existing homes, apartment societies, and commercial structures. Original visuals, transparent specifications, and moisture-tested handovers.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#portfolio">Terrace &amp; Roof Coating</a></li>
+            <li><a href="#portfolio">Exterior Wall Seepage</a></li>
+            <li><a href="#portfolio">Basement PU Grouting</a></li>
+            <li><a href="#portfolio">Tile-Free Bathroom Seal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Interactive Tools</h4>
+          <ul>
+            <li><a href="#transformations">Before &amp; After Lab</a></li>
+            <li><a href="#estimator">Cost &amp; Warranty Estimator</a></li>
+            <li><a href="#client-hub">Moisture Audit Portal</a></li>
+            <li><a href="#process">5-Stage Sealing Method</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#contact">Book Free Leak Audit</a></li>
+            <li><a href="#client-hub">Ask Waterproofing Engineer</a></li>
+            <li><a href="#faq">Seepage FAQs</a></li>
+            <li><a href="#top">Back to Top ↑</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 StarlikWaterproof. All design, copy, and project visuals are original.</span>
+        <span>Built for digital marketing · SEO &amp; Schema Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       CASE STUDY DOSSIER MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close case study dossier">×</button>
+      <div class="modal-hero-img">
+        <img id="modalHeroImg" src="" alt="" />
+        <div class="modal-ba-toggle" id="modalBaToggle" style="display:none;">
+          <button type="button" data-view="before">Before Seepage</button>
+          <button type="button" data-view="after" class="active">After Sealing</button>
+        </div>
+      </div>
+      <div class="modal-content" id="modalContent">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
