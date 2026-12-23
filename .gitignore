@@ -1,0 +1,17 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Old unused draft assets superseded by StarlikWaterproof media
+assets/hero-architecture.jpg
+assets/proj1-before.jpg
+assets/proj1-after.jpg
+assets/proj2-before.jpg
+assets/proj2-after.jpg
+assets/proj3-before.jpg
+assets/proj3-after.jpg
+assets/proj4-pavilion.jpg
+assets/proj5-terrace.jpg
+assets/proj6-structure.jpg
